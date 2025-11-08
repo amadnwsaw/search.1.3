@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta http-equiv="refresh" content="0; url=https://www.novaseek.org/?hl=tw">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>NovaSeek</title>
@@ -317,6 +316,22 @@
     </style>
 </head>
 <body>
+<script>
+    // 檢查 URL 參數中是否已經包含了 'hl=tw'
+    const params = new URLSearchParams(window.location.search);
+    
+    // 如果 URL 中沒有 'hl' 參數，或者 'hl' 參數的值不是 'tw'
+    if (params.get('hl') !== 'tw') {
+        // 避免 /search 被影響，只在根目錄 / 上執行跳轉
+        if (window.location.pathname === '/') {
+            // 構建新的 URL：保持現有參數，並加入 hl=tw
+            params.set('hl', 'tw');
+            
+            // 使用 replace 而不是 assign，確保瀏覽器歷史記錄乾淨
+            window.location.replace('/?' + params.toString());
+        }
+    }
+</script>
 <header class="header" role="banner">
     <div class="brand" aria-hidden="false">
         <div class="dot" aria-hidden="true"></div>
