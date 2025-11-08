@@ -663,7 +663,7 @@
         if(!q || !q.trim()) return;
         const query = q.trim();
         recordSearch(query).catch(err => console.warn('recordSearch error', err));
-        const searchUrl = `https://www.novaseek.org/search?q=${encodeURIComponent(query)}`;
+        const searchUrl = `https://search.novaseek.org/?q=${encodeURIComponent(query)}`;
         resultsDiv.innerHTML = `<div class="result-card" style="justify-content:center;align-items:center;min-height:80px;"><div style="color:var(--muted)">正在導向 NovaSeek 官方搜尋頁面…</div></div>`;
         window.location.href = searchUrl;
     }
@@ -865,3 +865,4 @@
 </script>
 </body>
 </html>
+
